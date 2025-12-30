@@ -1,0 +1,66 @@
+### Variables
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create User
+# @name createUser
+POST {{baseUrl}}/users
+Content-Type: {{contentType}}
+
+{
+  "name": "Test User",
+  "email": "test2@example.com"
+}
+
+@userId = {{createUser.response.body.$.id}}
+
+### Get All Users
+GET {{baseUrl}}/users?name=Test
+
+### Get Users with Name Filter
+GET {{baseUrl}}/users?name=Test
+
+### Get Users with Name Filter (Partial Match)
+GET {{baseUrl}}/users?name=User
+
+### Get User by ID
+GET {{baseUrl}}/users/{{userId}}
+
+### Update User
+PUT {{baseUrl}}/users/{{userId}}
+Content-Type: {{contentType}}
+
+{
+  "name": "Updated User",
+  "email": "updated@example.com"
+}
+
+### Delete User
+DELETE {{baseUrl}}/users/{{userId}}
+
+###
+
+### Upload Avatar
+# Note: Create a test image file first, or use an existing one
+POST {{baseUrl}}/users/{{userId}}/avatar
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="avatar"; filename="avatar.jpg"
+Content-Type: image/jpeg
+
+< ./path/to/your/image.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+### Get Avatar
+GET {{baseUrl}}/users/{{userId}}/avatar
+
+###
+
+### Query Parameter Validation Error Test - Name Too Long
+GET {{baseUrl}}/users?name=ThisIsAVeryLongNameThatExceedsTheMaximumLengthOf100CharactersAndShouldFailValidationThisIsAVeryLongNameThatExceedsTheMaximumLength
